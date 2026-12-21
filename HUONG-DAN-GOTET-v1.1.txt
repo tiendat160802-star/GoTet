@@ -1,0 +1,35 @@
+GOTET v1.1 — TIỀN ĐÃ ĐÓNG TRƯỚC
+
+1. CẬP NHẬT FIREBASE TRƯỚC
+- Vào Firebase Console > tripmate-93041 > Firestore Database > Rules.
+- Sao lưu Rules hiện tại.
+- Nếu đang sử dụng đúng Rules GoTet v1, sao chép toàn bộ firestore.rules.txt mới và Publish.
+- Nếu từng chỉnh Rules riêng, chỉ hợp nhất khối match /advances/{memberId} trong match /trips/{code} từ Rules mới. Không xóa quy tắc riêng đang dùng.
+- Không tạo dự án Firebase mới. Không thay cấu hình hoặc xóa dữ liệu.
+- Không cần triển khai lại Functions chỉ để dùng tính năng này.
+
+2. CẬP NHẬT GITHUB PAGES
+- Giải nén GoTet-v1.1-GitHub-Pages.zip.
+- Upload nội dung bên trong (không phải ZIP) vào chính repository GoTet đang sử dụng; commit vào nhánh đã bật Pages.
+- Đợi Actions triển khai thành công. Mở lại app khi có mạng, nếu cần đóng app hoàn toàn rồi mở lại để nhận bản cache mới.
+- Giữ nguyên repository/domain để giữ link và dữ liệu trên thiết bị.
+- Không cần tạo chuyến đi hoặc cài lại app.
+
+3. SỬ DỤNG
+- Mở chuyến đi > Chi tiêu > Tiền đã đóng trước.
+- Mỗi thành viên có một dòng riêng. Nhấn Nhập tiền / Sửa.
+- Nhập TỔNG số tiền người đó đã đóng từ đầu, không phải số tiền của lần chuyển tiền mới. Ví dụ trước đó đóng 300.000đ, nay đóng thêm 200.000đ thì nhập 500.000đ.
+- Nhập 0 nếu muốn đưa trạng thái về Chưa đóng; có thể thêm ghi chú.
+- Cả nhóm đọc và chỉnh sửa khoản đóng trước; app hiển thị tên người cập nhật.
+- Tổng và số người đã đóng tự tính. Khoản này cũng được liệt kê trong Chi tiết công nợ, nhưng chưa tự trừ vào công nợ.
+- GoTet chỉ ghi nhận số tiền. Đây không phải thao tác thu/chuyển tiền.
+- Khoản đóng trước không phải khoản đã chi; app chưa biết người giữ quỹ hoặc khoản chi nào đã lấy từ quỹ. Không tự hạch toán cấn trừ để tránh tính trùng.
+
+4. THỬ NGHIỆM
+- Dùng 2 điện thoại tham gia cùng một chuyến đi thử.
+- Nhập lần lượt 500.000 và 300.000, kiểm tra tổng 800.000đ ở cả hai máy.
+- Sửa 300.000 thành 400.000, tổng 900.000đ.
+- Đặt một số tiền về 0. Kiểm tra tổng và số người đã đóng.
+- Kiểm tra lịch trình, chi phí cũ, công nợ và tab Hành trình không thay đổi.
+- Khi chưa cập nhật Rules, mục Tiền đã đóng trước báo lỗi riêng, không chặn các màn hình cũ.
+- GPS, thời tiết và các dịch vụ giữ như GoTet v1; bản này không thay đổi các giới hạn PWA.

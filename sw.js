@@ -1,11 +1,11 @@
 /* TripMate v4.2: GitHub Pages, offline app shell and network-first updates. */
-const CACHE = 'gotet-v1-journey-01';
-const SHELL = ['./index.html','./styles.css','./install-gate.js','./app.js','./firebase-config.js','./firebase-sync.js','./manifest.webmanifest','./icon-192.png','./icon-512.png'];
+const CACHE = 'gotet-v1.1-advances-01';
+const SHELL = ['./index.html','./styles.css','./install-gate.js','./app.js','./firebase-config.js','./firebase-sync.js','./manifest.webmanifest','./icon-192.png','./icon-512.png','./styles.css?v=gotet-1.1','./install-gate.js?v=gotet-1.1','./app.js?v=gotet-1.1','./firebase-config.js?v=gotet-1.1','./firebase-sync.js?v=gotet-1.1'];
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(SHELL)).then(() => self.skipWaiting()));
 });
 self.addEventListener('activate', event => {
-  event.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(key => key.startsWith('tripmate-') && key !== CACHE).map(key => caches.delete(key)))).then(() => self.clients.claim()));
+  event.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(key => (key.startsWith('tripmate-') || key.startsWith('gotet-')) && key !== CACHE).map(key => caches.delete(key)))).then(() => self.clients.claim()));
 });
 self.addEventListener('fetch', event => {
   const req = event.request;

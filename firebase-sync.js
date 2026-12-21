@@ -40,7 +40,7 @@ export async function createLiveAdapter(config){
   }
   function subscribe(code,onChange,onError){
     unsubscribe();
-    const state={meta:null,members:[],activities:[],expenses:[],settlements:[],checklist:[],links:[]};
+    const state={meta:null,members:[],activities:[],expenses:[],settlements:[],checklist:[],links:[],advances:[],advanceStatus:'loading'};
     const ready=new Set();
     const publish=()=>{
       if(ready.size<collections.length+1||!state.meta)return;
@@ -48,12 +48,18 @@ export async function createLiveAdapter(config){
       const pending=all.some(x=>x.hasPendingWrites);
       const cached=all.some(x=>x.fromCache);
       const status=pending?'Đang đồng bộ':cached?'Dữ liệu offline':'Đã đồng bộ';
-      onChange({...state.meta,code,...Object.fromEntries(collections.map(k=>[k,state[k]]))},status);
+      onChange({...state.meta,code,...Object.fromEntries(collections.map(k=>[k,state[k]])),advances:state.advances,advanceStatus:state.advanceStatus},status);
     };
     unsubs.push(onSnapshot(tripRef(code),{includeMetadataChanges:true},snap=>{
       if(!snap.exists()){onError(Error('Chuyến đi đã bị xóa.'));return}
       state.meta=snap.data();ready.add('trip');metadata.set('trip',snap.metadata);publish();
     },onError));
+    // Optional collection: if new rules are not deployed yet, all legacy screens still load.
+    unsubs.push(onSnapshot(collection(db,'trips',code,'advances'),{includeMetadataChanges:true},snap=>{
+      state.advances=snap.docs.map(x=>({id:x.id,...x.data()}));
+      state.advanceStatus=snap.metadata.hasPendingWrites?'pending':snap.metadata.fromCache?'cached':'ready';
+      publish();
+    },err=>{console.warn('Tiền đóng trước:',err);state.advanceStatus='error';publish()}));
     for(const kind of collections){
       unsubs.push(onSnapshot(collection(db,'trips',code,kind),{includeMetadataChanges:true},snap=>{
         state[kind]=snap.docs.map(x=>({id:x.id,...x.data()}));
@@ -75,6 +81,11 @@ export async function createLiveAdapter(config){
     if(op==='update')return updateDoc(doc(db,'trips',code,kind,id),{...data,updatedBy:uid,updatedByName:name,updatedAt:serverTimestamp()});
     if(op==='delete')return deleteDoc(doc(db,'trips',code,kind,id));
     throw Error('Thao tác không hợp lệ');
+  }
+  function saveAdvance(code,memberId,amount,note,name){
+    return setDoc(doc(db,'trips',code,'advances',memberId),{
+      amount,note,updatedBy:uid,updatedByName:String(name).slice(0,32),updatedAt:serverTimestamp()
+    });
   }
   async function rename(code,name){return updateDoc(memberRef(code),{name})}
   async function publishLocation(code,position,name){
@@ -135,6 +146,6 @@ export async function createLiveAdapter(config){
   async function clearPushToken(code){
     return deleteDoc(doc(db,'trips',code,'pushTokens',uid));
   }
-  return {uid,createTrip,joinTrip,subscribe:subscribeSafe,unsubscribe,mutate,rename,
+  return {uid,createTrip,joinTrip,subscribe:subscribeSafe,unsubscribe,mutate,rename,saveAdvance,
     listenNotifications,notifyOthers,sendPersonal,markNotice,registerPushToken,clearPushToken,publishLocation,listenLiveLocations,stopLocationShare};
 }

@@ -507,3 +507,29 @@ button, a, [role="button"] {touch-action:manipulation}
 
 /* GoTet journey module */
 .journey-hero{padding:19px;background:linear-gradient(145deg,#fff,#f0f7ff);border:1px solid #e1ecf8;border-radius:24px}.journey-hero h2{font-size:21px;letter-spacing:-.7px;margin:7px 0 3px;color:#173d65}.journey-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:16px}.journey-actions .btn{flex:1;min-width:130px}.journey-weather{padding:17px;border:1px solid #e4edf7;border-radius:22px}.weather-temp{display:block;font-size:35px;letter-spacing:-1.5px;color:#174a79;margin:5px 0}.muted{color:#7a91a9;font-size:11px;line-height:1.5}.service-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.service-tile{display:flex;flex-direction:column;align-items:flex-start;gap:7px;padding:15px;border:1px solid #e2ebf5;border-radius:19px;background:#fff;color:#244968;text-align:left;font:inherit;box-shadow:0 5px 15px rgba(24,66,110,.045);min-height:112px}.service-tile svg{color:#2784c7}.service-tile strong{font-size:13px}.service-tile span{font-size:11px;color:#7d94aa}.journey-screen .section{margin-top:20px}.journey-screen .notice{margin-top:16px}@media(min-width:600px){.service-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+/* GoTet 1.1 — prepaid contributions, separate from real expenses */
+.advance-card{padding:16px;overflow:hidden}
+.advance-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:15px;border:1px solid #d8ecdf;background:linear-gradient(130deg,#f4fbf6,#e4f7ed);border-radius:16px}
+.advance-head>div:first-child{min-width:0}
+.advance-head span{display:block;color:#42715c;font-size:12px;font-weight:700}
+.advance-total{display:block;margin-top:4px;line-height:1.25;color:#147b4e;font-size:clamp(23px,6vw,30px);font-weight:850;letter-spacing:-1px;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.advance-count{flex:none;text-align:center;color:#1c865b;font-size:20px;line-height:1.2;font-weight:800}
+.advance-count small{display:block;color:#42715c;font-size:11px;font-weight:650;margin-top:3px}
+.advance-list{margin-top:9px}
+.advance-row{display:flex;align-items:center;gap:10px;padding:13px 0;border-bottom:1px solid #eef2f6}
+.advance-row:last-child{border-bottom:0}
+.advance-row .avatar{flex:none;width:34px;height:34px;font-size:12px}
+.advance-person{flex:1;min-width:0;overflow-wrap:anywhere}
+.advance-person>strong{display:block;line-height:1.3;font-size:14px}
+.advance-person>strong small{font-weight:550;color:#738497}
+.advance-state,.advance-editor{display:block;font-size:11px;color:#79899c;margin-top:4px}
+.advance-state.paid{color:#178652;font-weight:700}
+.advance-value{flex:none;max-width:49%;display:grid;gap:5px;justify-items:end;text-align:right}
+.advance-value>b{font-size:15px;font-weight:800;line-height:1.2;word-break:break-word;font-variant-numeric:tabular-nums}
+.advance-edit{min-height:38px;padding:6px 12px}
+.advance-edit:disabled{opacity:.45;cursor:not-allowed}
+.advance-note,.advance-status{font-size:11px;line-height:1.55;color:#63758b;margin:10px 0 0}
+.advance-status{color:#97641a;background:#fff8e8;border-radius:10px;padding:9px}
+.advance-form-person{display:flex;align-items:center;gap:12px;padding:12px;background:#f2f7fd;border-radius:13px;margin-bottom:16px;color:#223e61}
+@media(max-width:350px){.advance-card{padding:12px}.advance-row{gap:7px}.advance-row .avatar{width:29px;height:29px}.advance-value>b{font-size:13px}.advance-edit{padding:5px 8px}}

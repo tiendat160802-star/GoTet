@@ -1,6 +1,6 @@
-# TripMate · Nguồn ảnh thật
+# GoTet · Nguồn ảnh thật
 
-Ảnh thực tế được tải trực tiếp từ Wikimedia Commons khi có Internet. Ảnh được chọn theo những địa điểm phổ biến; TripMate không đưa ảnh địa điểm này sang địa điểm khác nếu tên không khớp.
+Ảnh thực tế được tải trực tiếp từ Wikimedia Commons khi có Internet. Ảnh được chọn theo những địa điểm phổ biến; GoTet không đưa ảnh địa điểm này sang địa điểm khác nếu tên không khớp.
 
 Các nguồn dưới đây có liên kết đến trang file, tác giả và giấy phép tương ứng. Nếu có thay đổi điều kiện cấp phép, kiểm tra lại trang Commons trước khi phát hành.
 

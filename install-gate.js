@@ -37,8 +37,8 @@
       document.body.appendChild(el);
     });
     try {
-      await load('./firebase-config.js?v=gotet-1');
-      await load('./app.js?v=gotet-1');
+      await load('./firebase-config.js?v=gotet-1.1');
+      await load('./app.js?v=gotet-1.1');
     } catch (err) {
       app.innerHTML = '<div style="padding:28px;font-family:sans-serif">Không tải được GoTet. Vui lòng kiểm tra mạng và thử lại.</div>';
       console.error(err);
