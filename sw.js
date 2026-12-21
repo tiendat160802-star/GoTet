@@ -1,6 +1,6 @@
 /* TripMate v4.2: GitHub Pages, offline app shell and network-first updates. */
-const CACHE = 'gotet-v1.1-advances-01';
-const SHELL = ['./index.html','./styles.css','./install-gate.js','./app.js','./firebase-config.js','./firebase-sync.js','./manifest.webmanifest','./icon-192.png','./icon-512.png','./styles.css?v=gotet-1.1','./install-gate.js?v=gotet-1.1','./app.js?v=gotet-1.1','./firebase-config.js?v=gotet-1.1','./firebase-sync.js?v=gotet-1.1'];
+const CACHE = 'gotet-v1.2-fund-01';
+const SHELL = ['./index.html','./styles.css','./install-gate.js','./app.js','./firebase-config.js','./firebase-sync.js','./manifest.webmanifest','./icon-192.png','./icon-512.png','./styles.css?v=gotet-1.2','./install-gate.js?v=gotet-1.2','./app.js?v=gotet-1.2','./firebase-config.js?v=gotet-1.2','./firebase-sync.js?v=gotet-1.2'];
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(SHELL)).then(() => self.skipWaiting()));
 });

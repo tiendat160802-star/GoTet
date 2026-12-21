@@ -533,3 +533,13 @@ button, a, [role="button"] {touch-action:manipulation}
 .advance-status{color:#97641a;background:#fff8e8;border-radius:10px;padding:9px}
 .advance-form-person{display:flex;align-items:center;gap:12px;padding:12px;background:#f2f7fd;border-radius:13px;margin-bottom:16px;color:#223e61}
 @media(max-width:350px){.advance-card{padding:12px}.advance-row{gap:7px}.advance-row .avatar{width:29px;height:29px}.advance-value>b{font-size:13px}.advance-edit{padding:5px 8px}}
+
+/* GoTet 1.2 — group fund */
+.fund-summary{display:grid;gap:9px;margin:13px 0;padding:11px 2px;border-bottom:1px solid #eef2f6}
+.fund-summary>div{display:flex;align-items:baseline;justify-content:space-between;gap:12px;color:#63758b;font-size:12px}
+.fund-summary b{color:#253a54;text-align:right;font-size:14px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.advance-head.fund-deficit{border-color:#f2ccca;background:linear-gradient(130deg,#fff6f5,#fce9e8)}
+.advance-head.fund-deficit .advance-total,.advance-head.fund-deficit span{color:#b53b42}
+.advance-head>div:first-child>span:last-child{margin-top:6px;font-size:11px;font-weight:600;line-height:1.4}
+.expense-source{display:flex;align-items:center;gap:5px;margin-top:9px;font-size:11px;font-weight:700;color:#63758b}
+.expense-source.fund-source{color:#147b4e}

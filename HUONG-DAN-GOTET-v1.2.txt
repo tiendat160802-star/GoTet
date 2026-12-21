@@ -1,0 +1,28 @@
+GOTET v1.2 — QUỸ CHUNG CẤN TRỪ LIÊN TỤC
+
+1. CÁCH DÙNG
+- Mở Chi tiêu > Quỹ chung & tiền đóng trước. Nhập tổng tiền mỗi người đã đóng từ đầu; ví dụ đóng 300.000đ rồi thêm 200.000đ thì sửa tổng thành 500.000đ.
+- Khi thêm khoản chi, nguồn mặc định là Quỹ chung. App trừ toàn bộ số tiền khỏi quỹ, KHÔNG chặn nếu số dư xuống âm.
+- Ví dụ đóng 1.500.000đ, chi lần lượt 1.100.000đ, 600.000đ, 300.000đ: quỹ lần lượt còn 400.000đ, -200.000đ, -500.000đ. Đóng thêm 800.000đ thì quỹ còn 300.000đ.
+- Nếu một người tự ứng tiền cá nhân, hãy chọn nguồn Cá nhân ứng: [tên]. Khoản đó vẫn tính vào tổng chi và chia cho những người được chọn, nhưng không trừ quỹ chung.
+- Sửa hoặc xóa khoản chi sẽ tự tính lại quỹ và công nợ. Thay nguồn của một khoản chi cũng tính lại.
+- Tiền đóng trước và tiền đã quyết toán qua nút Đã trả là hai loại ghi nhận riêng. KHÔNG nhập cùng một giao dịch vào cả hai nơi.
+- Số dư từng thành viên = đóng trước + khoản ứng cá nhân - phần chi phí người đó phải chịu + quyết toán đã chuyển - quyết toán đã nhận.
+- App đề xuất chuyển tiền cho người khác hoặc Quỹ chung; chỉ nhấn Đã trả khi tiền thực sự đã chuyển/được hoàn. Khoản quyết toán với quỹ làm thay đổi số dư quỹ.
+- Quỹ chung là một tài khoản ghi sổ ảo, chưa gắn với tên người giữ tiền cụ thể. Nhóm thống nhất người giữ quỹ ngoài app. Nếu quỹ âm, số âm là số tiền nhóm còn thiếu, không phải số dư tiền mặt của tài khoản ngân hàng. Người ứng phần thiếu có thể được ghi riêng bằng nguồn cá nhân nếu muốn theo dõi công nợ của chính họ; không ghi cùng một khoản chi hai lần.
+- Công thức số dư quỹ = tổng tiền đóng trước - tổng khoản chi chọn Quỹ chung + tiền quyết toán vào quỹ - tiền quyết toán ra quỹ.
+
+2. CẬP NHẬT GITHUB PAGES
+- Sao lưu code hiện tại. Giải nén GoTet-v1.2-GitHub-Pages.zip.
+- Upload các file ở gốc gói vào chính repository/nhánh Pages đang dùng. Không upload nguyên file ZIP.
+- Các file thay đổi chức năng: app.js, styles.css, index.html, install-gate.js, sw.js. Các file khác vẫn được giữ trong gói để có bản web đầy đủ.
+- Giữ nguyên repository/domain, tên khóa dữ liệu cục bộ và cấu hình Firebase. Không xóa dữ liệu hoặc tạo chuyến đi mới.
+- Chờ GitHub Pages deploy thành công, đóng hoàn toàn GoTet và mở lại có mạng để nhận bản 1.2. Kiểm tra tên release hoặc mục Quỹ chung & tiền đóng trước.
+- Yêu cầu thành viên cùng cập nhật trước khi ghi khoản chi từ quỹ. Bản 1.1 không hiểu nguồn thanh toán Quỹ chung, không nên dùng song song để sửa chi phí.
+- Những khoản chi cũ đã lưu người trả được giữ nguyên là ứng cá nhân: không tự đổi nguồn, tránh tính trùng. Nếu thực tế khoản cũ đã trả từ quỹ, sửa nguồn khoản đó thành Quỹ chung.
+- Firestore Rules của v1.1 đã hỗ trợ payerId dạng chuỗi và collection advances nên không cần thay đổi Rules nếu đã dùng đúng v1.1. Nếu vẫn dùng v1 cũ, cần hoàn thành bước cài Rules v1.1 trước. Không cần deploy lại Cloud Functions.
+
+3. KIỂM THỬ
+- Đã chạy kiểm tra cú pháp JavaScript và bộ kiểm thử Node cho các trường hợp số dư dương/0/âm, chi thêm khi âm, ứng cá nhân, sửa/xóa, đóng bổ sung, quyết toán, khoản cũ và dữ liệu chưa tải.
+- Chưa kiểm thử trên Firebase thật, đồng bộ hai thiết bị hoặc PWA iPhone. Trước khi dùng nhóm thật nên tạo một chuyến thử trên hai máy, thử khoản chi âm và đóng bù, rồi xác nhận số liệu khớp. Chỉ xác nhận một lần cho mỗi giao dịch thực tế.
+- Bộ kiểm tra trong FULL SOURCE: node tests/fund.test.cjs (Node hiện đại).
